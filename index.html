@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>عروض الأسعار | سافاج ديور 100 مل</title>
+    <meta name="description" content="قارن عروض أسعار العطور من تجار موثوقين واتصل بهم مباشرة عبر واتساب أو الهاتف." />
+    <meta property="og:title" content="عروض الأسعار | سافاج ديور 100 مل" />
+    <meta property="og:description" content="قارن عروض أسعار العطور من تجار موثوقين واتصل بهم مباشرة." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="container">
+        <!-- Top bar -->
+        <div class="topbar">
+          <div class="brand">
+            <div class="brand-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+            </div>
+            <div class="brand-text">
+              <p class="brand-title">أفضل سعر</p>
+              <p class="brand-sub">محرك البحث والمقارنة الذكية لعطور صنعاء</p>
+            </div>
+          </div>
+          <button class="ghost-btn">بحث جديد</button>
+        </div>
+
+        <!-- Product summary -->
+        <section class="hero">
+          <div class="blur blur-a"></div>
+          <div class="blur blur-b"></div>
+          <div class="hero-inner">
+            <div class="hero-left">
+              <div class="hero-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </div>
+              <div class="hero-info">
+                <p class="kicker">منتج البحث</p>
+                <h1 class="product-name">سافاج ديور</h1>
+                <div class="chips">
+                  <span class="chip">أصلي وكالة</span>
+                  <span class="chip">100 مل</span>
+                </div>
+              </div>
+            </div>
+            <div class="lowest-box">
+              <p class="lowest-label">أقل سعر متاح</p>
+              <p class="lowest-price"><span id="lowest-price">—</span><span class="riyal">ريال</span></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sort bar -->
+        <section class="sortbar">
+          <div class="count">
+            <span class="count-badge" id="count">0</span>
+            <span>عرض من تجار موثوقين</span>
+          </div>
+          <div class="sort-pills">
+            <svg class="sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
+            <button class="pill active" data-sort="price">الأقل سعراً</button>
+            <button class="pill" data-sort="distance">الأقرب</button>
+          </div>
+        </section>
+
+        <!-- Offers -->
+        <section class="offers" id="offers"></section>
+
+        <footer class="foot">جميع الأسعار محدّثة قبل دقائق · اتصل بالتاجر للتأكيد قبل الشراء</footer>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
