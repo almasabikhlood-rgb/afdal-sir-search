@@ -1,14 +1,6 @@
-const PRODUCT = { name: "سافاج ديور", type: "أصلي وكالة", size: "100 مل" };
-
-const OFFERS = [
-  { id: "1", shop: "المهند للعطور", price: 25000, status: "متوفر · توصيل فوري", statusTone: "live", location: "صنعاء — شارع حدة", distanceKm: 1.2, rating: 4.9, reviews: 312, badge: "الأقل سعراً", phone: "+967777111222", whatsapp: "967777111222" },
-  { id: "2", shop: "بيت العود الملكي", price: 26500, status: "متوفر · توصيل خلال ساعة", statusTone: "live", location: "صنعاء — شارع الزبيري", distanceKm: 2.4, rating: 4.8, reviews: 198, badge: "تاجر موثّق", phone: "+967777333444", whatsapp: "967777333444" },
-  { id: "3", shop: "عطور الفخامة", price: 27000, status: "متوفر", statusTone: "live", location: "صنعاء — حي الصافية", distanceKm: 3.8, rating: 4.7, reviews: 142, phone: "+967777555666", whatsapp: "967777555666" },
-  { id: "4", shop: "مسك التاج", price: 24500, status: "يصل خلال 24 ساعة", statusTone: "soon", location: "صنعاء — شارع تعز", distanceKm: 5.1, rating: 4.6, reviews: 87, phone: "+967777777888", whatsapp: "967777777888" },
-  { id: "5", shop: "دار العطور الباريسية", price: 28000, status: "متوفر · توصيل فوري", statusTone: "live", location: "صنعاء — شارع الستين", distanceKm: 0.8, rating: 5.0, reviews: 421, badge: "الأقرب إليك", phone: "+967777999000", whatsapp: "967777999000" },
-];
-
-const lowest = Math.min(...OFFERS.map(o => o.price));
+let PRODUCT = { name: "جاري التحميل...", type: "", size: "" };
+let OFFERS = [];
+let lowest = 0;
 let sortKey = "price";
 
 const ICONS = {
@@ -20,9 +12,32 @@ const ICONS = {
   phone: '<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
 };
 
-function fmt(n) { return n.toLocaleString("ar-EG"); }
+function fmt(n) { return n ? n.toLocaleString("ar-EG") : "0"; }
+
+// دالة لجلب البيانات الحقيقية من السيرفر
+async function fetchLiveData() {
+  try {
+    const response = await fetch('/api/receive-offers');
+    const data = await response.json();
+    
+    if (data.offers && data.offers.length > 0) {
+      PRODUCT = data.product;
+      OFFERS = data.offers;
+      lowest = Math.min(...OFFERS.map(o => o.price));
+      render();
+    } else {
+      document.getElementById("offers").innerHTML = "<p class='loading'>في انتظار عروض التجار حالياً...</p>";
+    }
+  } catch (error) {
+    console.error("خطأ في جلب البيانات:", error);
+  }
+}
 
 function render() {
+  // تحديث بيانات المنتج في الأعلى ديناميكياً إن وجدت في صفحتك الـ HTML
+  const prodNameEl = document.getElementById("product-name");
+  if (prodNameEl) prodNameEl.textContent = `${PRODUCT.name} - ${PRODUCT.type}`;
+
   document.getElementById("count").textContent = OFFERS.length;
   document.getElementById("lowest-price").textContent = fmt(lowest);
 
@@ -46,8 +61,8 @@ function render() {
               <h3 class="shop-name">${o.shop}</h3>
               <div class="meta">
                 ${ICONS.star}
-                <b>${o.rating}</b>
-                <span>(${o.reviews})</span>
+                <b>${o.rating || 5.0}</b>
+                <span>(${o.reviews || 0})</span>
                 ${o.badge ? `<span class="badge">${ICONS.shield}${o.badge}</span>` : ""}
               </div>
             </div>
@@ -64,15 +79,15 @@ function render() {
             ${ICONS.clock}
             <p>
               <span class="lbl">التوفر</span><br>
-              <span class="val">${o.status}</span>
+              <span class="val">${o.status || "متوفر"}</span>
             </p>
           </div>
           <div class="info">
             ${ICONS.pin}
             <p>
               <span class="lbl">الموقع</span><br>
-              <span class="val">${o.location}</span><br>
-              <span class="dist">يبعد ${o.distanceKm} كم</span>
+              <span class="val">${o.location || "صنعاء"}</span><br>
+              ${o.distanceKm ? `<span class="dist">يبعد ${o.distanceKm} كم</span>` : ""}
             </p>
           </div>
         </div>
@@ -98,4 +113,5 @@ document.querySelectorAll(".pill").forEach(btn => {
   });
 });
 
-render();
+// تشغيل جلب البيانات فور تحميل الصفحة
+fetchLiveData();
