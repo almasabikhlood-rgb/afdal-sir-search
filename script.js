@@ -14,14 +14,14 @@ const ICONS = {
 
 function fmt(n) { return n ? n.toLocaleString("ar-EG") : "0"; }
 
-// دالة لجلب البيانات الحقيقية من السيرفر
+// دالة لجلب البيانات الحقيقية من السيرفر بشكل مستمر
 async function fetchLiveData() {
   try {
     const response = await fetch('/api/receive-offers');
     const data = await response.json();
     
     if (data.offers && data.offers.length > 0) {
-      PRODUCT = data.product;
+      PRODUCT = data.product || PRODUCT;
       OFFERS = data.offers;
       lowest = Math.min(...OFFERS.map(o => o.price));
       render();
@@ -34,7 +34,7 @@ async function fetchLiveData() {
 }
 
 function render() {
-  // تحديث بيانات المنتج في الأعلى ديناميكياً إن وجدت في صفحتك الـ HTML
+  // تحديث بيانات المنتج في الأعلى ديناميكياً
   const prodNameEl = document.getElementById("product-name");
   if (prodNameEl) prodNameEl.textContent = `${PRODUCT.name} - ${PRODUCT.type}`;
 
@@ -113,5 +113,6 @@ document.querySelectorAll(".pill").forEach(btn => {
   });
 });
 
-// تشغيل جلب البيانات فور تحميل الصفحة
-fetchLiveData();
+// التعديل الجديد: تشغيل جلب البيانات فوراً وتكرارها تلقائياً كل 5 ثوانٍ
+fetchLiveData(); 
+setInterval(fetchLiveData, 5000);
